@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Home | Student Management</title>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
+
+<style>
+/* Layout fix for footer gap */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hero section */
+.hero {
+    min-height: 88.5vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    color: white;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.hero h1 {
+    animation: slideDown 1s ease-out;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    animation: fadeIn 1.6s ease-in-out;
+}
+
+.hero a {
+    animation: popUp 1.8s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #1c1c1c;
+    color: #ccc;
+    padding: 20px 0;
+    margin-top: auto;
+    animation: fadeIn 2s ease-in-out;
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+footer a {
+    color: #00f2fe;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container text-center">
+        <h1 class="mb-4">Student Management System</h1>
+        <p class="mb-5">
+            Manage students, track records, and organize data
+            efficiently using a simple and powerful system.
+        </p>
+
+        <a th:href="@{/students}" class="btn btn-dark btn-lg mr-3">
+            Manage Students
+        </a>
+
+        <a th:href="@{/students/new}" class="btn btn-outline-light btn-lg">
+            Add Student
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container text-center">
+        <p>© 2026 Student Management System</p>
+        <small>Built with ❤️ using Spring Boot & Thymeleaf</small>
+    </div>
+</footer>
+
+</body>
+</html>
